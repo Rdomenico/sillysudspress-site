@@ -169,3 +169,5 @@ dialog.lightbox .close{display:block;margin-left:auto;width:44px;height:44px;bor
   .video-thumb .play{width:72px;height:72px;margin:-36px 0 0 -36px}
   .video-thumb .play::after{left:28px;top:20px;border-width:16px 0 16px 26px}
 }
+.previews.wide figure{padding:10px}
+@media (min-width:901px){.previews.wide{grid-template-columns:repeat(3,1fr)}}

@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#6a2c91">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/css/site.css?v=4">
+<link rel="stylesheet" href="/assets/css/site.css?v=5">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Book","name":"Nunzio's Purple Sweater","author":{"@type":"Person","name":"R. Domenico"},"publisher":{"@type":"Organization","name":"Silly Suds Press"},"isbn":"9798982977311","bookFormat":"https://schema.org/Paperback","typicalAgeRange":"2-5","url":"https://sillysudspress.com/nunzio/"}
 </script>
@@ -32,7 +32,7 @@
       <a href="/nunzio/" aria-current="page">Nunzio</a>
       <a href="/activities/">Activities</a>
       <a href="/about/">About</a>
-      <a href="/contact/">Contact</a>
+      <!-- ENABLE WHEN PUBLISHER EMAIL WORKS: <a href="/contact/">Contact</a> -->
       <!-- ENABLE WITH APPROVED CHARACTER ART: <a href="/friends/">Friends</a> -->
     </nav>
   </div>
@@ -62,16 +62,15 @@
   <div class="blackbar" aria-hidden="true"></div>
 
 
-  <!-- STORY PREVIEW (BLOCKED ON ASSETS): three approved interior illustrations, watermarked, from the first half of the story only
-       (no ending, no laundry-room reveal). Files: /nunzio/preview/preview-1.jpg, -2.jpg, -3.jpg (1200 px wide). When supplied: rename data-src to src, data-full-pending to data-full, and remove hidden. -->
-  <section class="pending" hidden aria-labelledby="peek-title">
+  <!-- STORY PREVIEW: pages 2-3, 12-13, 14-15 (from interior v5.8, unchanged in locked v5.9). Watermark baked in. -->
+  <section aria-labelledby="peek-title">
     <div class="wrap">
       <h2 id="peek-title" class="center">Take a peek inside</h2>
-      <p class="center">A few pages from the beginning of Nunzio&rsquo;s story.</p>
-      <div class="previews">
-        <figure><button class="zoom" type="button" data-full-pending="/nunzio/preview/preview-1.jpg" aria-label="Enlarge story preview 1"><img data-src="/nunzio/preview/preview-1.jpg" width="1200" height="776" loading="lazy" alt="Story preview 1 (description to be written with the approved image)"></button></figure>
-        <figure><button class="zoom" type="button" data-full-pending="/nunzio/preview/preview-2.jpg" aria-label="Enlarge story preview 2"><img data-src="/nunzio/preview/preview-2.jpg" width="1200" height="776" loading="lazy" alt="Story preview 2 (description to be written with the approved image)"></button></figure>
-        <figure><button class="zoom" type="button" data-full-pending="/nunzio/preview/preview-3.jpg" aria-label="Enlarge story preview 3"><img data-src="/nunzio/preview/preview-3.jpg" width="1200" height="776" loading="lazy" alt="Story preview 3 (description to be written with the approved image)"></button></figure>
+      <p class="center">A few pages from the beginning of Nunzio&rsquo;s story. Tap any page to see it bigger.</p>
+      <div class="previews wide">
+        <figure><button class="zoom" type="button" data-full="/nunzio/preview/preview-1.jpg" aria-label="Enlarge story preview 1: Nunzio the puppy rests on a colorful braided rug in a sunny laundry room beside a yellow toy"><img src="/nunzio/preview/preview-1.jpg" width="1200" height="800" loading="lazy" alt="Nunzio the puppy rests on a colorful braided rug in a sunny laundry room beside a yellow toy"></button></figure>
+        <figure><button class="zoom" type="button" data-full="/nunzio/preview/preview-2.jpg" aria-label="Enlarge story preview 2: Nunzio in his purple sweater watches an autumn leaf drift near the open laundry room door"><img src="/nunzio/preview/preview-2.jpg" width="1200" height="800" loading="lazy" alt="Nunzio in his purple sweater watches an autumn leaf drift near the open laundry room door"></button></figure>
+        <figure><button class="zoom" type="button" data-full="/nunzio/preview/preview-3.jpg" aria-label="Enlarge story preview 3: Nunzio in his purple sweater runs after a leaf outside among autumn leaves"><img src="/nunzio/preview/preview-3.jpg" width="1200" height="800" loading="lazy" alt="Nunzio in his purple sweater runs after a leaf outside among autumn leaves"></button></figure>
       </div>
     </div>
   </section>
@@ -132,7 +131,7 @@
 <footer class="site-footer">
   <div class="wrap">
     <span>&copy; 2026 R. Domenico &middot; Silly Suds Press</span>
-    <span><a href="/wobble/">WOBBLE</a> &middot; <a href="/nunzio/">Nunzio</a> &middot; <a href="/activities/">Activities</a> &middot; <a href="/about/">About</a> &middot; <a href="/contact/">Contact</a></span>
+    <span><a href="/wobble/">WOBBLE</a> &middot; <a href="/nunzio/">Nunzio</a> &middot; <a href="/activities/">Activities</a> &middot; <a href="/about/">About</a></span><!-- ENABLE WITH EMAIL: &middot; <a href="/contact/">Contact</a> -->
     <p class="disclosure" hidden>As an Amazon Associate I earn from qualifying purchases.</p>
   </div>
 </footer>
