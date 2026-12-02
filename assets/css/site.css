@@ -111,3 +111,4 @@ figure.photo{margin:0}
 figure.photo figcaption,figure.sample figcaption{font-size:.95rem;font-weight:700;text-align:center;margin-top:8px}
 figure.sample{margin:0 auto;max-width:360px;background:var(--white);border-radius:16px;box-shadow:var(--shadow);padding:12px}
 figure.sample img{border-radius:8px;border:1px solid #eee}
+.blackbar{height:10px;background:#000}
