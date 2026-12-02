@@ -171,3 +171,7 @@ dialog.lightbox .close{display:block;margin-left:auto;width:44px;height:44px;bor
 }
 .previews.wide figure{padding:10px}
 @media (min-width:901px){.previews.wide{grid-template-columns:repeat(3,1fr)}}
+a.cat{display:block;text-decoration:none;color:var(--ink);transition:transform .15s,box-shadow .15s}
+a.cat:hover,a.cat:focus-visible{transform:translateY(-2px);box-shadow:0 16px 34px rgba(58,31,93,.24)}
+a.cat .cat-cta{display:inline-block;margin-top:10px;font-weight:800;color:var(--purple)}
+@media (prefers-reduced-motion:reduce){a.cat{transition:none}a.cat:hover,a.cat:focus-visible{transform:none}}
