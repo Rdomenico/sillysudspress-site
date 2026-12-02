@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#6a2c91">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/css/site.css?v=3">
+<link rel="stylesheet" href="/assets/css/site.css?v=4">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Book","name":"Nunzio's Purple Sweater","author":{"@type":"Person","name":"R. Domenico"},"publisher":{"@type":"Organization","name":"Silly Suds Press"},"isbn":"9798982977311","bookFormat":"https://schema.org/Paperback","typicalAgeRange":"2-5","url":"https://sillysudspress.com/nunzio/"}
 </script>
@@ -31,7 +31,9 @@
       <a href="/wobble/">WOBBLE</a>
       <a href="/nunzio/" aria-current="page">Nunzio</a>
       <a href="/activities/">Activities</a>
-      <a href="/#grown-ups">Grown-ups</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+      <!-- ENABLE WITH APPROVED CHARACTER ART: <a href="/friends/">Friends</a> -->
     </nav>
   </div>
 </header>
@@ -41,16 +43,16 @@
     <div class="wrap book">
       <img class="cover" src="/nunzio/nunzio-cover.jpg" width="900" height="1207" alt="Nunzio's Purple Sweater book cover showing a hairless puppy in a purple sweater in a sunny laundry room">
       <div>
-        <span class="badge">Coming soon to Amazon</span>
+        <span class="badge" data-status="nunzio">Coming soon to Amazon</span>
         <h1>Nunzio's Purple Sweater</h1>
         <p class="meta">By R. Domenico &middot; Ages 2 to 5 &middot; 8.5 x 11 in paperback</p>
         <p class="tagline">A little hairless puppy. A BIG HAIRY world. What will he get tangled up in next?</p>
-        <p>Meet Nunzio, a lovable little Xoloitzcuintli puppy (say it: SHOW-low) with BIG ears, warm brown eyes and hardly any fur at all.</p>
+        <p>Meet Nunzio, a lovable little Xolo puppy with BIG ears, warm brown eyes and hardly any fur at all. Xolo (pronounced SHOW-low) is short for Xoloitzcuintli.</p>
         <p>When the weather turns chilly, his human has a special surprise: a soft, cozy, PURPLE sweater! But a curious puppy, a falling leaf and a muddy puddle are a recipe for one very BIG adventure.</p>
         <p>Join Nunzio for a funny, heartwarming story filled with playful surprises, everyday discoveries and a little laundry-room magic.</p>
         <div class="btns">
           <!-- AMAZON PLACEHOLDER (NUNZIO): activate only after verified retail availability and author authorization. Use the Associates link with rel="sponsored noopener" and enable the footer disclosure. -->
-          <span class="btn disabled" aria-disabled="true">Buy on Amazon (coming soon)</span>
+          <span class="btn disabled" aria-disabled="true" data-buy="nunzio">Buy on Amazon (coming soon)</span>
           <a class="btn ghost" href="/wobble/">Discover WOBBLE</a>
         </div>
       </div>
@@ -59,12 +61,35 @@
 
   <div class="blackbar" aria-hidden="true"></div>
 
+
+  <!-- STORY PREVIEW (BLOCKED ON ASSETS): three approved interior illustrations, watermarked, from the first half of the story only
+       (no ending, no laundry-room reveal). Files: /nunzio/preview/preview-1.jpg, -2.jpg, -3.jpg (1200 px wide). When supplied: rename data-src to src, data-full-pending to data-full, and remove hidden. -->
+  <section class="pending" hidden aria-labelledby="peek-title">
+    <div class="wrap">
+      <h2 id="peek-title" class="center">Take a peek inside</h2>
+      <p class="center">A few pages from the beginning of Nunzio&rsquo;s story.</p>
+      <div class="previews">
+        <figure><button class="zoom" type="button" data-full-pending="/nunzio/preview/preview-1.jpg" aria-label="Enlarge story preview 1"><img data-src="/nunzio/preview/preview-1.jpg" width="1200" height="776" loading="lazy" alt="Story preview 1 (description to be written with the approved image)"></button></figure>
+        <figure><button class="zoom" type="button" data-full-pending="/nunzio/preview/preview-2.jpg" aria-label="Enlarge story preview 2"><img data-src="/nunzio/preview/preview-2.jpg" width="1200" height="776" loading="lazy" alt="Story preview 2 (description to be written with the approved image)"></button></figure>
+        <figure><button class="zoom" type="button" data-full-pending="/nunzio/preview/preview-3.jpg" aria-label="Enlarge story preview 3"><img data-src="/nunzio/preview/preview-3.jpg" width="1200" height="776" loading="lazy" alt="Story preview 3 (description to be written with the approved image)"></button></figure>
+      </div>
+    </div>
+  </section>
+
   <section aria-labelledby="real-title">
     <div class="wrap split">
+      <div class="photos">
       <figure class="photo">
         <img src="/nunzio/real-nunzio.jpg" width="800" height="1064" loading="lazy" alt="The real Nunzio as a puppy, curled up on a sofa in his purple turtleneck sweater" style="border-radius:16px;box-shadow:var(--shadow);max-width:min(420px,100%);margin:0 auto">
         <figcaption>The real Nunzio as a puppy. AI-assisted image based on an original photograph.</figcaption>
       </figure>
+      <!-- PHOTO SLOT (AUTHOR SUPPLIES): current, authentic, unedited photo of the real adult Nunzio at /nunzio/real-nunzio-today.jpg.
+           When supplied: rename data-src to src and remove hidden. If the photo is AI-assisted in any way, label it like the puppy image. -->
+      <figure class="photo pending" hidden>
+        <img data-src="/nunzio/real-nunzio-today.jpg" width="800" height="1064" loading="lazy" alt="The real Nunzio today, a seven-year-old standard Xolo">
+        <figcaption>The real Nunzio today.</figcaption>
+      </figure>
+      </div>
       <div>
         <h2 id="real-title">Meet the real Nunzio</h2>
         <p>The puppy in the story is make-believe, but he was inspired by a real dog. The real Nunzio is the author's own seven-year-old standard Xoloitzcuintli, and yes, he has a purple sweater of his own.</p>
@@ -86,14 +111,37 @@
       <figure class="sample"><img src="/nunzio/meet-nunzio-coloring.jpg" width="600" height="776" loading="lazy" alt="Sample page: Meet Nunzio coloring page from The Wibble-Wobble Coloring and Activity Book"><figcaption>Sample page</figcaption></figure>
     </div>
   </section>
+
+  <section class="related" aria-labelledby="related-title">
+    <div class="wrap">
+      <h2 id="related-title" class="center">You might also like</h2>
+      <div class="minis">
+        <a class="mini" href="/wobble/" style="--accent:var(--teal)">
+          <img src="/wobble/wobble-cover.jpg" width="900" height="1165" loading="lazy" alt="WOBBLE: The Wibble-Wobble Song book cover">
+          <span><strong>WOBBLE: The Wibble-Wobble Song</strong><br>Picture book with its own sing-along song</span>
+        </a>
+        <a class="mini" href="/activities/" style="--accent:var(--orange)">
+          <img src="/activities/activities-cover.jpg" width="900" height="1174" loading="lazy" alt="The Wibble-Wobble Coloring and Activity Book cover">
+          <span><strong>The Wibble-Wobble Coloring &amp; Activity Book</strong><br>30 activities to color, count, match and trace</span>
+        </a>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="site-footer">
   <div class="wrap">
     <span>&copy; 2026 R. Domenico &middot; Silly Suds Press</span>
-    <span><a href="/">Home</a> &middot; <a href="/wobble/">WOBBLE</a> &middot; <a href="/activities/">Activities</a></span>
-    <!-- AFFILIATE DISCLOSURE (enable when any Amazon link is activated): <p class="disclosure">As an Amazon Associate I earn from qualifying purchases.</p> -->
+    <span><a href="/wobble/">WOBBLE</a> &middot; <a href="/nunzio/">Nunzio</a> &middot; <a href="/activities/">Activities</a> &middot; <a href="/about/">About</a> &middot; <a href="/contact/">Contact</a></span>
+    <p class="disclosure" hidden>As an Amazon Associate I earn from qualifying purchases.</p>
   </div>
 </footer>
+<script src="/assets/js/titles.js?v=1" defer></script>
+
+<dialog class="lightbox" id="lightbox" aria-label="Enlarged story page">
+  <form method="dialog"><button class="close" aria-label="Close">&times;</button></form>
+  <img src="" alt="">
+</dialog>
+<script src="/assets/js/lightbox.js?v=1" defer></script>
 </body>
 </html>

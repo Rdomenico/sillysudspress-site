@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#6a2c91">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/css/site.css?v=3">
+<link rel="stylesheet" href="/assets/css/site.css?v=4">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Book","name":"The Wibble-Wobble Coloring & Activity Book","author":{"@type":"Person","name":"R. Domenico"},"publisher":{"@type":"Organization","name":"Silly Suds Press"},"isbn":"9798982977328","bookFormat":"https://schema.org/Paperback","numberOfPages":64,"typicalAgeRange":"2-5","url":"https://sillysudspress.com/activities/"}
 </script>
@@ -31,7 +31,9 @@
       <a href="/wobble/">WOBBLE</a>
       <a href="/nunzio/">Nunzio</a>
       <a href="/activities/" aria-current="page">Activities</a>
-      <a href="/#grown-ups">Grown-ups</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+      <!-- ENABLE WITH APPROVED CHARACTER ART: <a href="/friends/">Friends</a> -->
     </nav>
   </div>
 </header>
@@ -41,7 +43,7 @@
     <div class="wrap book">
       <img class="cover" src="/activities/activities-cover.jpg" width="900" height="1174" alt="The Wibble-Wobble Coloring and Activity Book cover showing Wibble, Pip and their colorful laundry friends">
       <div>
-        <span class="badge">Coming soon to Amazon</span>
+        <span class="badge" data-status="activities">Coming soon to Amazon</span>
         <h1>The Wibble-Wobble Coloring &amp; Activity Book</h1>
         <p class="meta">By R. Domenico &middot; Ages 2 to 5 &middot; 8.5 x 11 in paperback</p>
         <p class="lead">30 fun activities to color, count, match, trace and wobble!</p>
@@ -57,7 +59,7 @@
         </ul>
         <div class="btns">
           <!-- AMAZON PLACEHOLDER (ACTIVITIES): activate only after verified retail availability and author authorization. Use the Associates link with rel="sponsored noopener" and enable the footer disclosure. -->
-          <span class="btn disabled" aria-disabled="true">Buy on Amazon (coming soon)</span>
+          <span class="btn disabled" aria-disabled="true" data-buy="activities">Buy on Amazon (coming soon)</span>
         </div>
       </div>
     </div>
@@ -68,14 +70,14 @@
   <section aria-labelledby="peek-title">
     <div class="wrap">
       <h2 id="peek-title" class="center">Take a peek inside</h2>
-      <p class="center">A few sample pages from the book.</p>
+      <p class="center">A few sample pages from the book. Tap any page to see it bigger.</p>
       <div class="previews">
-        <figure><img src="/activities/previews/meet-wibble.jpg" width="600" height="776" loading="lazy" alt="Sample page: Meet Wibble coloring page"><figcaption>Meet Wibble</figcaption></figure>
-        <figure><img src="/activities/previews/count.jpg" width="600" height="776" loading="lazy" alt="Sample page: count the laundry room treasures from 1 to 6"><figcaption>Counting fun</figcaption></figure>
-        <figure><img src="/activities/previews/matching-socks.jpg" width="600" height="776" loading="lazy" alt="Sample page: draw a line to the matching socks"><figcaption>Find the matches</figcaption></figure>
-        <figure><img src="/activities/previews/maze.jpg" width="600" height="776" loading="lazy" alt="Sample page: help Wibble find Pip maze"><figcaption>Find your way through a maze</figcaption></figure>
-        <figure><img src="/activities/previews/trace.jpg" width="600" height="776" loading="lazy" alt="Sample page: trace the Wibble-Wobble trail"><figcaption>Tracing</figcaption></figure>
-        <figure><img src="/activities/previews/wiggle.jpg" width="600" height="776" loading="lazy" alt="Sample page: can you wibble-wobble movement activity"><figcaption>Move and wobble</figcaption></figure>
+        <figure><button class="zoom" type="button" data-full="/activities/previews/meet-wibble.jpg" aria-label="Enlarge sample page: Meet Wibble"><img src="/activities/previews/meet-wibble.jpg" width="600" height="776" loading="lazy" alt="Sample page: Meet Wibble coloring page"></button><figcaption>Meet Wibble</figcaption></figure>
+        <figure><button class="zoom" type="button" data-full="/activities/previews/count.jpg" aria-label="Enlarge sample page: Counting fun"><img src="/activities/previews/count.jpg" width="600" height="776" loading="lazy" alt="Sample page: count the laundry room treasures from 1 to 6"></button><figcaption>Counting fun</figcaption></figure>
+        <figure><button class="zoom" type="button" data-full="/activities/previews/matching-socks.jpg" aria-label="Enlarge sample page: Find the matches"><img src="/activities/previews/matching-socks.jpg" width="600" height="776" loading="lazy" alt="Sample page: draw a line to the matching socks"></button><figcaption>Find the matches</figcaption></figure>
+        <figure><button class="zoom" type="button" data-full="/activities/previews/maze.jpg" aria-label="Enlarge sample page: Find your way through a maze"><img src="/activities/previews/maze.jpg" width="600" height="776" loading="lazy" alt="Sample page: help Wibble find Pip maze"></button><figcaption>Find your way through a maze</figcaption></figure>
+        <figure><button class="zoom" type="button" data-full="/activities/previews/trace.jpg" aria-label="Enlarge sample page: Tracing"><img src="/activities/previews/trace.jpg" width="600" height="776" loading="lazy" alt="Sample page: trace the Wibble-Wobble trail"></button><figcaption>Tracing</figcaption></figure>
+        <figure><button class="zoom" type="button" data-full="/activities/previews/wiggle.jpg" aria-label="Enlarge sample page: Move and wobble"><img src="/activities/previews/wiggle.jpg" width="600" height="776" loading="lazy" alt="Sample page: can you wibble-wobble movement activity"></button><figcaption>Move and wobble</figcaption></figure>
       </div>
     </div>
   </section>
@@ -90,14 +92,47 @@
       </div>
     </div>
   </section>
+
+  <!-- PRINTABLE DOWNLOAD (POST-LAUNCH, NOT ACTIVE): complimentary printable page(s) as watermark-free PDF at /activities/printables/.
+       Remove hidden and add links only after launch and author approval. -->
+  <section class="pending" hidden aria-labelledby="print-title">
+    <div class="wrap narrow center">
+      <h2 id="print-title">Free printable pages</h2>
+      <p>Print a complimentary coloring page and wobble along at home.</p>
+      <p class="note">Coming after launch.</p>
+    </div>
+  </section>
+
+  <section class="related" aria-labelledby="related-title">
+    <div class="wrap">
+      <h2 id="related-title" class="center">You might also like</h2>
+      <div class="minis">
+        <a class="mini" href="/wobble/" style="--accent:var(--teal)">
+          <img src="/wobble/wobble-cover.jpg" width="900" height="1165" loading="lazy" alt="WOBBLE: The Wibble-Wobble Song book cover">
+          <span><strong>WOBBLE: The Wibble-Wobble Song</strong><br>Picture book with its own sing-along song</span>
+        </a>
+        <a class="mini" href="/nunzio/" style="--accent:var(--purple)">
+          <img src="/nunzio/nunzio-cover.jpg" width="900" height="1207" loading="lazy" alt="Nunzio's Purple Sweater book cover">
+          <span><strong>Nunzio's Purple Sweater</strong><br>A little hairless puppy. A BIG HAIRY world.</span>
+        </a>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="site-footer">
   <div class="wrap">
     <span>&copy; 2026 R. Domenico &middot; Silly Suds Press</span>
-    <span><a href="/">Home</a> &middot; <a href="/wobble/">WOBBLE</a> &middot; <a href="/nunzio/">Nunzio</a></span>
-    <!-- AFFILIATE DISCLOSURE (enable when any Amazon link is activated): <p class="disclosure">As an Amazon Associate I earn from qualifying purchases.</p> -->
+    <span><a href="/wobble/">WOBBLE</a> &middot; <a href="/nunzio/">Nunzio</a> &middot; <a href="/activities/">Activities</a> &middot; <a href="/about/">About</a> &middot; <a href="/contact/">Contact</a></span>
+    <p class="disclosure" hidden>As an Amazon Associate I earn from qualifying purchases.</p>
   </div>
 </footer>
+<script src="/assets/js/titles.js?v=1" defer></script>
+
+<dialog class="lightbox" id="lightbox" aria-label="Enlarged sample page">
+  <form method="dialog"><button class="close" aria-label="Close">&times;</button></form>
+  <img src="" alt="">
+</dialog>
+<script src="/assets/js/lightbox.js?v=1" defer></script>
 </body>
 </html>

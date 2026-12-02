@@ -18,7 +18,7 @@
 <meta name="theme-color" content="#6a2c91">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/baloo-2-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=3">
+<link rel="stylesheet" href="/assets/css/site.css?v=4">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"Silly Suds Press","url":"https://sillysudspress.com/","logo":"https://sillysudspress.com/favicon.svg"}
 </script>
@@ -33,7 +33,9 @@
       <a href="/wobble/">WOBBLE</a>
       <a href="/nunzio/">Nunzio</a>
       <a href="/activities/">Activities</a>
-      <a href="#grown-ups">Grown-ups</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+      <!-- ENABLE WITH APPROVED CHARACTER ART: <a href="/friends/">Friends</a> -->
     </nav>
   </div>
 </header>
@@ -41,13 +43,26 @@
 <main id="main">
   <div class="hero">
     <div class="wrap">
+      <!-- HERO ARTWORK SLOT (CHATGPT WORKSTREAM): approved artwork-only illustration, no text in the image.
+           Files: /assets/img/hero.webp + /assets/img/hero.jpg, 2400 x 1000 desktop; optional /assets/img/hero-mobile.jpg 1200 x 900.
+           When approved: rename data-src/data-srcset to src/srcset and remove hidden. The page is complete without it. -->
+      <figure class="hero-art pending" hidden>
+        <picture>
+          <source media="(max-width:600px)" data-srcset="/assets/img/hero-mobile.jpg">
+          <img data-src="/assets/img/hero.jpg" width="2400" height="1000" alt="" fetchpriority="high">
+        </picture>
+      </figure>
       <h1>Little adventures.<br><span class="big">BIG imaginations.</span></h1>
       <p>Discover a colorful world of stories, songs, friendship and playful learning.</p>
+      <div class="links hero-ctas">
+        <a class="btn primary" href="#books">Explore Our Books</a>
+        <a class="btn ghost" href="/wobble/#watch">Watch &amp; Sing Along</a>
+      </div>
     </div>
   </div>
   <div class="blackbar" aria-hidden="true"></div>
 
-  <section aria-labelledby="books-title">
+  <section id="books" aria-labelledby="books-title">
     <div class="wrap">
       <h2 id="books-title" class="center">Our books</h2>
       <p class="center">Three books for ages 2 to 5, all coming soon to Amazon.</p>
@@ -55,40 +70,40 @@
 
         <article class="card" style="--accent:var(--teal)">
           <a href="/wobble/"><img class="cover" src="/wobble/wobble-cover.jpg" width="900" height="1165" alt="WOBBLE: The Wibble-Wobble Song book cover"></a>
-          <span class="badge">Coming soon</span>
+          <span class="badge" data-status="wobble">Coming soon</span>
           <h3>WOBBLE: The Wibble-Wobble Song</h3>
           <p class="meta">Picture book &middot; Ages 2 to 5</p>
           <p>Wibble the sock is searching for a matching pair. Read, sing and dance along as six colorful friends join the hunt.</p>
           <div class="actions">
             <a class="btn primary" href="/wobble/">Meet Wibble</a>
             <!-- AMAZON PLACEHOLDER (WOBBLE): activate only after verified retail availability and author authorization. Replace with <a class="btn ghost" href="ASSOCIATES_URL" rel="sponsored noopener" target="_blank">Buy on Amazon</a> and enable the footer disclosure. -->
-            <span class="btn disabled" aria-disabled="true">Buy on Amazon (coming soon)</span>
+            <span class="btn disabled" aria-disabled="true" data-buy="wobble">Buy on Amazon (coming soon)</span>
           </div>
         </article>
 
         <article class="card" style="--accent:var(--purple)">
           <a href="/nunzio/"><img class="cover" src="/nunzio/nunzio-cover.jpg" width="900" height="1207" alt="Nunzio's Purple Sweater book cover"></a>
-          <span class="badge">Coming soon</span>
+          <span class="badge" data-status="nunzio">Coming soon</span>
           <h3>Nunzio's Purple Sweater</h3>
           <p class="meta">Picture book &middot; Ages 2 to 5</p>
           <p>A little hairless puppy. A BIG HAIRY world. What will he get tangled up in next?</p>
           <div class="actions">
             <a class="btn primary" href="/nunzio/">Meet Nunzio</a>
             <!-- AMAZON PLACEHOLDER (NUNZIO): activate only after verified retail availability and author authorization. -->
-            <span class="btn disabled" aria-disabled="true">Buy on Amazon (coming soon)</span>
+            <span class="btn disabled" aria-disabled="true" data-buy="nunzio">Buy on Amazon (coming soon)</span>
           </div>
         </article>
 
         <article class="card" style="--accent:var(--orange)">
           <a href="/activities/"><img class="cover" src="/activities/activities-cover.jpg" width="900" height="1174" alt="The Wibble-Wobble Coloring and Activity Book cover"></a>
-          <span class="badge">Coming soon</span>
+          <span class="badge" data-status="activities">Coming soon</span>
           <h3>The Wibble-Wobble Coloring &amp; Activity Book</h3>
           <p class="meta">Activity book &middot; Ages 2 to 5</p>
           <p>30 fun activities: color, count, match, trace and wobble along with Wibble, Pip and friends.</p>
           <div class="actions">
             <a class="btn primary" href="/activities/">See the activities</a>
             <!-- AMAZON PLACEHOLDER (ACTIVITIES): activate only after verified retail availability and author authorization. -->
-            <span class="btn disabled" aria-disabled="true">Buy on Amazon (coming soon)</span>
+            <span class="btn disabled" aria-disabled="true" data-buy="activities">Buy on Amazon (coming soon)</span>
           </div>
         </article>
 
@@ -104,6 +119,7 @@
       <p>What began with a playful song about a little sock searching for its matching pair grew into a colorful world of lovable characters, children&rsquo;s stories, music and creative learning.</p>
       <p>Inspired by imagination, friendship and a very real hairless dog named Nunzio, our books encourage little readers to discover the extraordinary in the ordinary.</p>
       <p>We&rsquo;re an independent children&rsquo;s publishing imprint creating stories that families can read, sing, color and enjoy together.</p>
+      <a class="btn ghost" href="/about/">Read our story</a>
     </div>
   </section>
 
@@ -114,6 +130,7 @@
       <div class="links">
         <a class="btn ghost" href="https://youtu.be/-aG6yQRuSxk" target="_blank" rel="noopener">The Wibble-Wobble Song on YouTube</a>
         <a class="btn ghost" href="https://www.tiktok.com/@nunziothexolo" target="_blank" rel="noopener">The real Nunzio on TikTok</a>
+        <a class="btn ghost" href="/contact/">Contact the publisher</a>
       </div>
     </div>
   </section>
@@ -122,9 +139,10 @@
 <footer class="site-footer">
   <div class="wrap">
     <span>&copy; 2026 R. Domenico &middot; Silly Suds Press</span>
-    <span><a href="/wobble/">WOBBLE</a> &middot; <a href="/nunzio/">Nunzio</a> &middot; <a href="/activities/">Activities</a></span>
-    <!-- AFFILIATE DISCLOSURE (enable when any Amazon link is activated): <p class="disclosure">As an Amazon Associate I earn from qualifying purchases.</p> -->
+    <span><a href="/wobble/">WOBBLE</a> &middot; <a href="/nunzio/">Nunzio</a> &middot; <a href="/activities/">Activities</a> &middot; <a href="/about/">About</a> &middot; <a href="/contact/">Contact</a></span>
+    <p class="disclosure" hidden>As an Amazon Associate I earn from qualifying purchases.</p>
   </div>
 </footer>
+<script src="/assets/js/titles.js?v=1" defer></script>
 </body>
 </html>
