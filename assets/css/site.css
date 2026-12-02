@@ -35,10 +35,6 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--orange);outline-offse
 .hero h1{font-weight:800;font-size:clamp(2.1rem,6vw,3.6rem);line-height:1.05;margin:0 0 12px}
 .hero h1 .big{color:var(--purple)}
 .hero p{font-size:clamp(1.1rem,2.6vw,1.35rem);max-width:620px;margin:0 auto}
-.stripe{display:flex;height:10px}
-.stripe span{flex:1}
-.stripe span:nth-child(1){background:var(--red)}.stripe span:nth-child(2){background:var(--orange)}.stripe span:nth-child(3){background:var(--yellow)}
-.stripe span:nth-child(4){background:var(--green)}.stripe span:nth-child(5){background:var(--blue)}.stripe span:nth-child(6){background:var(--purple)}
 
 /* Sections */
 section{padding:44px 0}
