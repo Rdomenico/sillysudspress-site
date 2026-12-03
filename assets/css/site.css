@@ -196,3 +196,44 @@ a.cat .cat-cta{display:inline-block;margin-top:10px;font-weight:800;color:var(--
   .trio .name{font-size:.8rem}
   .trio .btn{font-size:.72rem;padding:8px 4px;min-height:44px;white-space:normal}
 }
+
+/* Stitching (Dec 3 2026): permanent sewn-patch details */
+:root{--stitch:rgba(106,44,145,.38)}
+.card,.trio li,.mini,.previews figure{outline:2px dashed var(--stitch);outline-offset:-9px}
+/* Permanent purchase buttons: inner stitch (applies to live buy links and future primary buttons, not the dashed coming-soon state) */
+.btn.primary{outline:2px dashed rgba(255,255,255,.75);outline-offset:-6px}
+.btn.ghost{outline:2px dashed var(--stitch);outline-offset:-7px}
+.btn.primary:focus-visible,.btn.ghost:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+/* Option B (bolder): add class "stitch-b" to <body>. Seam under section headings + deeper card stitch. */
+.stitch-b main section h2::after{content:"";display:block;width:64px;margin:10px 0 0;border-top:3px dashed var(--purple);opacity:.5}
+.stitch-b main .center h2::after,.stitch-b main h2.center::after{margin-left:auto;margin-right:auto}
+.stitch-b .card,.stitch-b .trio li,.stitch-b .mini,.stitch-b .previews figure{outline-color:rgba(106,44,145,.6);outline-width:3px}
+
+/* Fundraising and Activity of the Month */
+.giving{background:linear-gradient(180deg,var(--cream),#fde9ef)}
+.giving .wrap{background:var(--white);border-radius:var(--radius);padding:28px 24px;outline:2px dashed var(--stitch);outline-offset:-10px;box-shadow:var(--shadow)}
+.creator{display:grid;grid-template-columns:1fr;gap:24px;align-items:center}
+.creator.has-photo{grid-template-columns:180px 1fr}
+.creator-photo{margin:0}
+.creator-photo img{border-radius:50%;aspect-ratio:1;object-fit:cover;outline:3px dashed var(--stitch);outline-offset:4px}
+@media (max-width:640px){.creator.has-photo{grid-template-columns:1fr;justify-items:center}.creator-photo{width:150px}}
+.giving p{max-width:640px;margin-left:auto;margin-right:auto}
+.playband{background:var(--sky)}
+.playband .btn{margin-top:6px}
+.memory{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:560px;margin:18px auto 20px}
+.flip{position:relative;aspect-ratio:4/5;border:0;border-radius:16px;background:var(--white);box-shadow:var(--shadow);cursor:pointer;padding:0;outline:2px dashed var(--stitch);outline-offset:-7px;transition:transform .15s}
+.flip:hover{transform:translateY(-2px)}
+.flip:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.flip .back{position:absolute;inset:0;border-radius:16px;background:radial-gradient(circle at 30% 30%,#fff 0 9px,transparent 10px),radial-gradient(circle at 70% 62%,#fff 0 13px,transparent 14px),radial-gradient(circle at 38% 78%,#fff 0 6px,transparent 7px),var(--purple)}
+.flip .face{display:none;padding:12%}
+.flip.up .back{display:none}
+.flip.up .face{display:block}
+.flip.done{background:var(--purple-soft);cursor:default}
+.flip svg{width:100%;height:100%}
+.play-status{font-weight:800;color:var(--purple);min-height:1.6em}
+@media (max-width:640px){.memory{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}}
+@media (prefers-reduced-motion:reduce){.flip{transition:none}.flip:hover{transform:none}}
+.sizes{display:flex;gap:10px;justify-content:center;margin:6px 0 4px}
+.sizes .btn{min-height:44px;padding:8px 16px;font-size:.95rem}
+.sizes .btn[aria-pressed="true"]{background:var(--purple);color:var(--white)}
+.memory.three{grid-template-columns:repeat(3,minmax(0,1fr));max-width:420px}
