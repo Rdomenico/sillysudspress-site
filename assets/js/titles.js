@@ -42,7 +42,8 @@ window.SSP_TITLES = {
  * Collection buttons stay disabled unless ALL of these are true:
  *   1. buyEnabled below is true (explicit author authorization)
  *   2. EVERY title above is live (status "available", buyEnabled true, valid associatesUrl)
- *   3. each collectionUrls entry is a full https:// Amazon link tagged ssp-collection-20
+ *   3. each collectionUrls entry is a full https:// Amazon link with exactly one tag, tag=ssp-collection-20
+ *      (enforced in code; any other or missing tag keeps all three collection buttons disabled)
  * Multi-item "add all to cart": INACTIVE. The legacy Add-to-Cart link failed a test on Dec 2 2026.
  * Revisit after publication only if a currently supported, Associates-compliant method is confirmed.
  * Never test through Silly Suds Press affiliate links and never place test orders.
@@ -81,7 +82,14 @@ window.SSP_COLLECTION = {
     if (live(T[el.getAttribute("data-status")])) el.textContent = "Available now";
   });
   var C = window.SSP_COLLECTION || {}, urls = C.collectionUrls || {}, re = /^https:\/\/(www\.)?(amazon\.com|amzn\.to)\//;
-  var collectionLive = C.buyEnabled === true && Object.keys(T).every(function (k) { return live(T[k]) && re.test(urls[k] || ""); });
+  function tagged(u) {
+    // Collection links must carry exactly the designated tracking ID, and only one tag (Associates single-tag rule).
+    if (!re.test(u || "")) return false;
+    var m = (u.split("?")[1] || "").split("#")[0].split("&").filter(function (p) { return p.indexOf("tag=") === 0; });
+    return m.length === 1 && m[0] === "tag=" + C.trackingId;
+  }
+  var collectionLive = C.buyEnabled === true && C.trackingId === "ssp-collection-20" &&
+    Object.keys(T).every(function (k) { return live(T[k]) && tagged(urls[k]); });
   if (collectionLive) document.querySelectorAll("[data-collection-buy]").forEach(function (el) {
     var k = el.getAttribute("data-collection-buy"), c = T[k];
     anyLive = true;
