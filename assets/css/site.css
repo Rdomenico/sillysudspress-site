@@ -175,3 +175,24 @@ a.cat{display:block;text-decoration:none;color:var(--ink);transition:transform .
 a.cat:hover,a.cat:focus-visible{transform:translateY(-2px);box-shadow:0 16px 34px rgba(58,31,93,.24)}
 a.cat .cat-cta{display:inline-block;margin-top:10px;font-weight:800;color:var(--purple)}
 @media (prefers-reduced-motion:reduce){a.cat{transition:none}a.cat:hover,a.cat:focus-visible{transform:none}}
+
+/* Complete collection (compact) */
+.collection{background:var(--white);border-top:4px solid var(--purple-soft)}
+.collection .intro{max-width:620px;margin:0 auto}
+.trio{list-style:none;padding:0;margin:20px auto 6px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:780px}
+.trio li{background:var(--cream);border-radius:18px;padding:14px;display:flex;flex-direction:column;align-items:center;gap:6px;border-top:6px solid var(--accent,var(--purple))}
+.trio img{width:120px;border-radius:8px;box-shadow:0 6px 14px rgba(58,31,93,.18)}
+.trio .role{font-weight:800;color:var(--purple);font-size:.9rem;margin-top:4px}
+.trio .name{font-weight:800;line-height:1.2;font-size:.98rem}
+.trio .btn{margin-top:auto;font-size:.9rem;padding:10px 8px;width:100%;white-space:nowrap}
+.collection .note{margin-top:12px}
+#collection{scroll-margin-top:84px}
+.collection-link{margin:22px 0 0}
+@media (max-width:640px){
+  .trio{gap:8px}
+  .trio li{padding:8px 6px}
+  .trio img{width:84px}
+  .trio .role{font-size:.78rem}
+  .trio .name{font-size:.8rem}
+  .trio .btn{font-size:.72rem;padding:8px 4px;min-height:44px;white-space:normal}
+}

@@ -11,6 +11,7 @@
  * Proposed Associates tracking IDs (create in Associates Central before use):
  *   wobble: ssp-wobble-20   nunzio: ssp-nunzio-20   bundle: ssp-pair-20   social: ssp-social-20
  *   activities: none proposed yet (author decision)
+ *   collection: ssp-collection-20 (approved Dec 2 2026 for the homepage Complete Collection buttons)
  */
 window.SSP_TITLES = {
   wobble: {
@@ -36,6 +37,27 @@ window.SSP_TITLES = {
   }
 };
 
+/* Complete Silly Suds Press Collection (homepage #collection).
+ * Three INDIVIDUAL buttons, one per book. No bundle, set, discount or one-click purchase exists, so none is implied.
+ * Collection buttons stay disabled unless ALL of these are true:
+ *   1. buyEnabled below is true (explicit author authorization)
+ *   2. EVERY title above is live (status "available", buyEnabled true, valid associatesUrl)
+ *   3. each collectionUrls entry is a full https:// Amazon link tagged ssp-collection-20
+ * Multi-item "add all to cart": INACTIVE. The legacy Add-to-Cart link failed a test on Dec 2 2026.
+ * Revisit after publication only if a currently supported, Associates-compliant method is confirmed.
+ * Never test through Silly Suds Press affiliate links and never place test orders.
+ * Prices are never shown on this site (Associates price-display rule).
+ */
+window.SSP_COLLECTION = {
+  trackingId: "ssp-collection-20",
+  buyEnabled: false,
+  collectionUrls: {
+    wobble: "",      // e.g. https://www.amazon.com/dp/ASIN?tag=ssp-collection-20
+    nunzio: "",
+    activities: ""
+  }
+};
+
 (function () {
   var T = window.SSP_TITLES, anyLive = false;
   function live(c) {
@@ -57,6 +79,22 @@ window.SSP_TITLES = {
   });
   document.querySelectorAll("[data-status]").forEach(function (el) {
     if (live(T[el.getAttribute("data-status")])) el.textContent = "Available now";
+  });
+  var C = window.SSP_COLLECTION || {}, urls = C.collectionUrls || {}, re = /^https:\/\/(www\.)?(amazon\.com|amzn\.to)\//;
+  var collectionLive = C.buyEnabled === true && Object.keys(T).every(function (k) { return live(T[k]) && re.test(urls[k] || ""); });
+  if (collectionLive) document.querySelectorAll("[data-collection-buy]").forEach(function (el) {
+    var k = el.getAttribute("data-collection-buy"), c = T[k];
+    anyLive = true;
+    var a = document.createElement("a");
+    a.className = "btn primary";
+    a.href = urls[k];
+    a.rel = "sponsored noopener";
+    a.target = "_blank";
+    a.textContent = "Buy on Amazon";
+    a.setAttribute("aria-label", "Buy " + c.name + " on Amazon (opens Amazon)");
+    a.setAttribute("data-ssp-placement", "collection");
+    a.setAttribute("data-ssp-title", k);
+    el.replaceWith(a);
   });
   if (anyLive) document.querySelectorAll(".disclosure").forEach(function (d) { d.hidden = false; });
 })();

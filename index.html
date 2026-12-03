@@ -18,7 +18,7 @@
 <meta name="theme-color" content="#6a2c91">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/baloo-2-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=6">
+<link rel="stylesheet" href="/assets/css/site.css?v=7">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"Silly Suds Press","url":"https://sillysudspress.com/","logo":"https://sillysudspress.com/favicon.svg"}
 </script>
@@ -110,6 +110,38 @@
     </div>
   </section>
 
+
+  <!-- COMPLETE COLLECTION: three individual buttons, configured in /assets/js/titles.js (SSP_COLLECTION).
+       No prices on this site. No bundle or one-click claims. Multi-item cart inactive. -->
+  <section id="collection" class="collection" aria-labelledby="collection-title">
+    <div class="wrap center">
+      <h2 id="collection-title">The Complete Silly Suds Press Collection</h2>
+      <p class="tagline">Three books. Endless adventures.</p>
+      <p class="intro">A gift for children ages 2 to 5 that brings together storytelling, music and creative learning.</p>
+      <ul class="trio" role="list">
+        <li style="--accent:var(--teal)">
+          <a href="/wobble/"><img src="/wobble/wobble-cover.jpg" width="900" height="1165" loading="lazy" alt="WOBBLE: The Wibble-Wobble Song book cover"></a>
+          <span class="role">Read and sing</span>
+          <span class="name">WOBBLE: The Wibble-Wobble Song</span>
+          <span class="btn disabled" aria-disabled="true" data-collection-buy="wobble">Buy on Amazon (coming soon)</span>
+        </li>
+        <li style="--accent:var(--purple)">
+          <a href="/nunzio/"><img src="/nunzio/nunzio-cover.jpg" width="900" height="1207" loading="lazy" alt="Nunzio's Purple Sweater book cover"></a>
+          <span class="role">Read and laugh</span>
+          <span class="name">Nunzio's Purple Sweater</span>
+          <span class="btn disabled" aria-disabled="true" data-collection-buy="nunzio">Buy on Amazon (coming soon)</span>
+        </li>
+        <li style="--accent:var(--orange)">
+          <a href="/activities/"><img src="/activities/activities-cover.jpg" width="900" height="1174" loading="lazy" alt="The Wibble-Wobble Coloring and Activity Book cover"></a>
+          <span class="role">Color and play</span>
+          <span class="name">The Wibble-Wobble Coloring &amp; Activity Book</span>
+          <span class="btn disabled" aria-disabled="true" data-collection-buy="activities">Buy on Amazon (coming soon)</span>
+        </li>
+      </ul>
+      <p class="note">Each book is sold separately on Amazon.</p>
+    </div>
+  </section>
+
   <section id="about" class="center" style="background:var(--purple-soft)" aria-labelledby="about-title">
     <div class="wrap">
       <h2 id="about-title">About Silly Suds Press</h2>
@@ -142,6 +174,6 @@
     <p class="disclosure" hidden>As an Amazon Associate I earn from qualifying purchases.</p>
   </div>
 </footer>
-<script src="/assets/js/titles.js?v=1" defer></script>
+<script src="/assets/js/titles.js?v=2" defer></script>
 </body>
 </html>
