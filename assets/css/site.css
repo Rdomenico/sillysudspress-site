@@ -238,3 +238,6 @@ a.cat .cat-cta{display:inline-block;margin-top:10px;font-weight:800;color:var(--
 .sizes .btn{min-height:44px;padding:8px 16px;font-size:.95rem}
 .sizes .btn[aria-pressed="true"]{background:var(--purple);color:var(--white)}
 .memory.three{grid-template-columns:repeat(3,minmax(0,1fr));max-width:420px}
+.giving-btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:14px}
+.giving-btns .btn{min-width:240px}
+@media (max-width:640px){.giving-btns .btn{width:100%;min-width:0}}
