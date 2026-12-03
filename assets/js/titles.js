@@ -16,10 +16,10 @@
 window.SSP_TITLES = {
   wobble: {
     name: "WOBBLE: The Wibble-Wobble Song",
-    status: "coming-soon",      // "coming-soon" | "available"
-    amazonUrl: "",              // plain Amazon product page, for reference only
-    associatesUrl: "",          // tracking link actually used on the button
-    buyEnabled: false           // author authorization switch
+    status: "coming-soon",      // "coming-soon" | "available"  (STAGED: flip only after live page verified + author OK)
+    amazonUrl: "https://www.amazon.com/dp/B0HSWSS88X",              // ASIN from KDP case email; verify on live page
+    associatesUrl: "https://www.amazon.com/dp/B0HSWSS88X?tag=ssp-wobble-20",  // ssp-wobble-20 must be created in Associates Central first
+    buyEnabled: false           // author authorization switch (STAGED: stays false)
   },
   nunzio: {
     name: "Nunzio's Purple Sweater",
@@ -53,7 +53,7 @@ window.SSP_COLLECTION = {
   trackingId: "ssp-collection-20",
   buyEnabled: false,
   collectionUrls: {
-    wobble: "",      // e.g. https://www.amazon.com/dp/ASIN?tag=ssp-collection-20
+    wobble: "https://www.amazon.com/dp/B0HSWSS88X?tag=ssp-collection-20",      // STAGED; inactive until all three titles are live
     nunzio: "",
     activities: ""
   }
