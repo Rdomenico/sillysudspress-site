@@ -4,7 +4,7 @@
  * Retail buttons stay disabled unless ALL of these are true for a title:
  *   1. status is "available"
  *   2. buyEnabled is true (explicit author authorization)
- *   3. associatesUrl is a full https:// Amazon Associates tracking link
+ *   3. associatesUrl is a full https:// Amazon Associates tracking link (amazon.com, amzn.to or link.amazon)
  * When any title is enabled, the site-wide affiliate disclosure turns on automatically.
  * With JavaScript off, every button stays disabled (safe default).
  *
@@ -18,7 +18,9 @@ window.SSP_TITLES = {
     name: "WOBBLE: The Wibble-Wobble Song",
     status: "coming-soon",      // "coming-soon" | "available"  (STAGED: flip only after live page verified + author OK)
     amazonUrl: "https://www.amazon.com/dp/B0HTZS7NWX",              // ASIN from KDP "published" email Dec 5; verify on live page
-    associatesUrl: "https://www.amazon.com/dp/B0HTZS7NWX?tag=ssp-wobble-20",  // ssp-wobble-20 must be created in Associates Central first
+    associatesUrl: "https://link.amazon/B0bLfS5hs",  // EXACT author-provided Associates link (Dec 6 2026). Destination and tag NOT yet verified: confirm it opens ASIN B0HTZS7NWX (paperback) with an Associates tag before enabling
+    // alternate per-title link (ssp-wobble-20 created Dec 3): https://www.amazon.com/dp/B0HTZS7NWX?tag=ssp-wobble-20
+    // ASIN B0HTZS7NWX · ISBN 9798982977304 · list $14.99 (prices are never shown on this site)
     buyEnabled: false           // author authorization switch (STAGED: stays false)
   },
   nunzio: {
@@ -63,7 +65,7 @@ window.SSP_COLLECTION = {
   var T = window.SSP_TITLES, anyLive = false;
   function live(c) {
     return c && c.status === "available" && c.buyEnabled === true &&
-      /^https:\/\/(www\.)?(amazon\.com|amzn\.to)\//.test(c.associatesUrl || "");
+      /^https:\/\/((www\.)?(amazon\.com|amzn\.to)|link\.amazon)\//.test(c.associatesUrl || "");
   }
   document.querySelectorAll("[data-buy]").forEach(function (el) {
     var c = T[el.getAttribute("data-buy")];
@@ -81,7 +83,7 @@ window.SSP_COLLECTION = {
   document.querySelectorAll("[data-status]").forEach(function (el) {
     if (live(T[el.getAttribute("data-status")])) el.textContent = "Available now";
   });
-  var C = window.SSP_COLLECTION || {}, urls = C.collectionUrls || {}, re = /^https:\/\/(www\.)?(amazon\.com|amzn\.to)\//;
+  var C = window.SSP_COLLECTION || {}, urls = C.collectionUrls || {}, re = /^https:\/\/((www\.)?(amazon\.com|amzn\.to)|link\.amazon)\//;
   function tagged(u) {
     // Collection links must carry exactly the designated tracking ID, and only one tag (Associates single-tag rule).
     if (!re.test(u || "")) return false;
