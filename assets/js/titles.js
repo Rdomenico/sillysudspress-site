@@ -17,8 +17,8 @@ window.SSP_TITLES = {
   wobble: {
     name: "WOBBLE: The Wibble-Wobble Song",
     status: "coming-soon",      // "coming-soon" | "available"  (STAGED: flip only after live page verified + author OK)
-    amazonUrl: "https://www.amazon.com/dp/B0HSWSS88X",              // ASIN from KDP case email; verify on live page
-    associatesUrl: "https://www.amazon.com/dp/B0HSWSS88X?tag=ssp-wobble-20",  // ssp-wobble-20 must be created in Associates Central first
+    amazonUrl: "https://www.amazon.com/dp/B0HTZS7NWX",              // ASIN from KDP "published" email Dec 5; verify on live page
+    associatesUrl: "https://www.amazon.com/dp/B0HTZS7NWX?tag=ssp-wobble-20",  // ssp-wobble-20 must be created in Associates Central first
     buyEnabled: false           // author authorization switch (STAGED: stays false)
   },
   nunzio: {
@@ -53,7 +53,7 @@ window.SSP_COLLECTION = {
   trackingId: "ssp-collection-20",
   buyEnabled: false,
   collectionUrls: {
-    wobble: "https://www.amazon.com/dp/B0HSWSS88X?tag=ssp-collection-20",      // STAGED; inactive until all three titles are live
+    wobble: "https://www.amazon.com/dp/B0HTZS7NWX?tag=ssp-collection-20",      // STAGED; inactive until all three titles are live
     nunzio: "",
     activities: ""
   }
