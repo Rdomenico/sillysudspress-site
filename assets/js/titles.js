@@ -21,6 +21,8 @@
  *     2. status = "available"
  *     3. buyEnabled = true
  *   The affiliate disclosure turns on automatically. Nunzio and Activities stay disabled.
+ *   Launch plan (Rob, Dec 6 2026): site stays "coming soon" for WOBBLE until the single 3-book launch.
+ *   Do not flip WOBBLE early; activate all three titles and the collection together on launch day.
  */
 window.SSP_TITLES = {
   wobble: {
