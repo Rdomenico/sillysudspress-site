@@ -12,12 +12,21 @@
  *   wobble: ssp-wobble-20   nunzio: ssp-nunzio-20   bundle: ssp-pair-20   social: ssp-social-20
  *   activities: none proposed yet (author decision)
  *   collection: ssp-collection-20 (approved Dec 2 2026 for the homepage Complete Collection buttons)
+ *
+ * Dec 6 2026 staging note (WOBBLE published on KDP Dec 5 2026, ASIN B0HTZS7NWX):
+ *   Verified Associates StoreID on Rob's account: robertdomenic-20 (from Associates email, Nov 29 2026).
+ *   The ssp-* tracking IDs above are NOT yet verified as created in Associates Central.
+ *   To go live, after Rob authorizes and the listing shows as purchasable:
+ *     1. associatesUrl = "https://www.amazon.com/dp/B0HTZS7NWX?tag=<verified tracking ID>"
+ *     2. status = "available"
+ *     3. buyEnabled = true
+ *   The affiliate disclosure turns on automatically. Nunzio and Activities stay disabled.
  */
 window.SSP_TITLES = {
   wobble: {
     name: "WOBBLE: The Wibble-Wobble Song",
     status: "coming-soon",      // "coming-soon" | "available"
-    amazonUrl: "",              // plain Amazon product page, for reference only
+    amazonUrl: "https://www.amazon.com/dp/B0HTZS7NWX", // plain Amazon product page, for reference only (published Dec 5 2026)
     associatesUrl: "",          // tracking link actually used on the button
     buyEnabled: false           // author authorization switch
   },
