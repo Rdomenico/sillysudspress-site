@@ -25,10 +25,12 @@ window.SSP_TITLES = {
   },
   nunzio: {
     name: "Nunzio's Purple Sweater",
-    status: "coming-soon",
-    amazonUrl: "",
-    associatesUrl: "",
-    buyEnabled: false
+    status: "coming-soon",      // STAGED: flip to "available" only after live page verified + author OK
+    amazonUrl: "https://www.amazon.com/dp/B0HV11D3JB",              // ASIN from KDP "published" email Dec 5 (7:58 PM ET); verify on live page
+    associatesUrl: "https://link.amazon/B05sWRxLW",  // EXACT author-provided Associates link (Dec 6 2026). Destination and tag NOT yet verified
+    // alternate per-title link (ssp-nunzio-20 created Dec 3): https://www.amazon.com/dp/B0HV11D3JB?tag=ssp-nunzio-20
+    // ASIN B0HV11D3JB · ISBN 9798982977311 · list $14.99 (prices are never shown on this site)
+    buyEnabled: false           // author authorization switch (STAGED: stays false)
   },
   activities: {
     name: "The Wibble-Wobble Coloring & Activity Book",
