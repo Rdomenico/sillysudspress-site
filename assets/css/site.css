@@ -241,3 +241,9 @@ a.cat .cat-cta{display:inline-block;margin-top:10px;font-weight:800;color:var(--
 .giving-btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:14px}
 .giving-btns .btn{min-width:240px}
 @media (max-width:640px){.giving-btns .btn{width:100%;min-width:0}}
+
+/* Launch trailers (Dec 6 2026) */
+.launch-video{background:var(--white);padding:36px 0}
+.launch-video h2{margin:0 0 6px}
+.launch-video p{margin:0 0 16px}
+.launch-video .trailer{display:block;margin:0 auto;width:100%;max-width:340px;height:auto;border-radius:16px;box-shadow:var(--shadow);background:#000}
