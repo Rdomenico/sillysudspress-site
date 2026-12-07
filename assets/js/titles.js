@@ -34,10 +34,11 @@ window.SSP_TITLES = {
   },
   activities: {
     name: "The Wibble-Wobble Coloring & Activity Book",
-    status: "coming-soon",
-    amazonUrl: "",
-    associatesUrl: "",
-    buyEnabled: false
+    status: "available",      // ACTIVE Dec 7 2026, author authorized
+    amazonUrl: "https://www.amazon.com/dp/B0HV4RRQ34",              // ASIN from KDP "published" email Dec 7 (9:40 AM ET)
+    associatesUrl: "https://www.amazon.com/dp/B0HV4RRQ34?tag=ssp-activity-20",  // per-title tracking ID ssp-activity-20 (created Dec 3)
+    // ASIN B0HV4RRQ34 · ISBN 9798982977328 · list $10.99 (prices are never shown on this site)
+    buyEnabled: true            // author authorized Dec 7 2026
   }
 };
 
