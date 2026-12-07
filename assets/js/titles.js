@@ -43,7 +43,8 @@ window.SSP_TITLES = {
 
 /* Complete Silly Suds Press Collection (homepage #collection).
  * Three INDIVIDUAL buttons, one per book. No bundle, set, discount or one-click purchase exists, so none is implied.
- * Collection buttons stay disabled unless ALL of these are true:
+ * Each collection button turns on as soon as its own title is live (changed Dec 6 2026 at author request).
+ * The ssp-collection-20 URLs are used only when ALL of these are true (otherwise the title's verified Associates link is used):
  *   1. buyEnabled below is true (explicit author authorization)
  *   2. EVERY title above is live (status "available", buyEnabled true, valid associatesUrl)
  *   3. each collectionUrls entry is a full https:// Amazon link with exactly one tag, tag=ssp-collection-20
@@ -92,14 +93,17 @@ window.SSP_COLLECTION = {
     var m = (u.split("?")[1] || "").split("#")[0].split("&").filter(function (p) { return p.indexOf("tag=") === 0; });
     return m.length === 1 && m[0] === "tag=" + C.trackingId;
   }
-  var collectionLive = C.buyEnabled === true && C.trackingId === "ssp-collection-20" &&
-    Object.keys(T).every(function (k) { return live(T[k]) && tagged(urls[k]); });
-  if (collectionLive) document.querySelectorAll("[data-collection-buy]").forEach(function (el) {
+  // Collection buttons activate per title (author request Dec 6 2026): each live title gets its button now;
+  // titles not yet live stay "coming soon". A title uses its ssp-collection-20 URL only when SSP_COLLECTION.buyEnabled
+  // is true and the URL passes the tag check; otherwise it uses the title's author-verified Associates link.
+  var collectionTagOn = C.buyEnabled === true && C.trackingId === "ssp-collection-20";
+  document.querySelectorAll("[data-collection-buy]").forEach(function (el) {
     var k = el.getAttribute("data-collection-buy"), c = T[k];
+    if (!live(c)) return;
     anyLive = true;
     var a = document.createElement("a");
     a.className = "btn primary";
-    a.href = urls[k];
+    a.href = (collectionTagOn && tagged(urls[k])) ? urls[k] : c.associatesUrl;
     a.rel = "sponsored noopener";
     a.target = "_blank";
     a.textContent = "Buy on Amazon";
