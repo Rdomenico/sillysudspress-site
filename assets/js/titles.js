@@ -1,12 +1,14 @@
 /* Silly Suds Press: per-title retail configuration.
  *
- * This is the ONLY file to edit when a book becomes available.
+ * Edit this file when a book becomes available or must be switched off.
+ * Note (Dec 7 2026): live buttons are also written into the page HTML for crawlers. When a title changes,
+ * update the HTML placeholders too, or the script will correct them only for visitors who run JavaScript.
  * Retail buttons stay disabled unless ALL of these are true for a title:
  *   1. status is "available"
  *   2. buyEnabled is true (explicit author authorization)
  *   3. associatesUrl is a full https:// Amazon Associates tracking link (amazon.com, amzn.to or link.amazon)
  * When any title is enabled, the site-wide affiliate disclosure turns on automatically.
- * With JavaScript off, every button stays disabled (safe default).
+ * With JavaScript off, visitors see whatever the page HTML says (live links while all three titles are live).
  *
  * Proposed Associates tracking IDs (create in Associates Central before use):
  *   wobble: ssp-wobble-20   nunzio: ssp-nunzio-20   bundle: ssp-pair-20   social: ssp-social-20
@@ -66,26 +68,45 @@ window.SSP_COLLECTION = {
 };
 
 (function () {
+  // Live buttons, "Available now" badges and the disclosure are written directly into each page's HTML
+  // (Dec 7 2026) so search engines and AI crawlers that do not run scripts see the books as available.
+  // This script remains the safety switch: it re-syncs every placeholder with the settings above, so turning
+  // a title off here (status or buyEnabled) still disables its buttons and badge for every visitor.
   var T = window.SSP_TITLES, anyLive = false;
   function live(c) {
     return c && c.status === "available" && c.buyEnabled === true &&
       /^https:\/\/((www\.)?(amazon\.com|amzn\.to)|link\.amazon)\//.test(c.associatesUrl || "");
   }
-  document.querySelectorAll("[data-buy]").forEach(function (el) {
-    var c = T[el.getAttribute("data-buy")];
-    if (!live(c)) return;
-    anyLive = true;
+  function disabled(attr, k) {
+    var s = document.createElement("span");
+    s.className = "btn disabled";
+    s.setAttribute("aria-disabled", "true");
+    s.setAttribute(attr, k);
+    s.textContent = "Buy on Amazon (coming soon)";
+    return s;
+  }
+  function liveLink(c, href) {
     var a = document.createElement("a");
     a.className = "btn primary";
-    a.href = c.associatesUrl;
+    a.href = href;
     a.rel = "sponsored noopener";
     a.target = "_blank";
     a.textContent = "Buy on Amazon";
     a.setAttribute("aria-label", "Buy " + c.name + " on Amazon (opens Amazon)");
+    return a;
+  }
+  document.querySelectorAll("[data-buy]").forEach(function (el) {
+    var k = el.getAttribute("data-buy"), c = T[k];
+    if (!live(c)) { el.replaceWith(disabled("data-buy", k)); return; }
+    anyLive = true;
+    var a = liveLink(c, c.associatesUrl);
+    a.setAttribute("data-buy", k);
     el.replaceWith(a);
   });
   document.querySelectorAll("[data-status]").forEach(function (el) {
-    if (live(T[el.getAttribute("data-status")])) el.textContent = "Available now";
+    var k = el.getAttribute("data-status");
+    if (!Object.prototype.hasOwnProperty.call(T, k)) return; // not a book badge (e.g. Play Corner status)
+    el.textContent = live(T[k]) ? "Available now" : "Coming soon";
   });
   var C = window.SSP_COLLECTION || {}, urls = C.collectionUrls || {}, re = /^https:\/\/((www\.)?(amazon\.com|amzn\.to)|link\.amazon)\//;
   function tagged(u) {
@@ -94,24 +115,20 @@ window.SSP_COLLECTION = {
     var m = (u.split("?")[1] || "").split("#")[0].split("&").filter(function (p) { return p.indexOf("tag=") === 0; });
     return m.length === 1 && m[0] === "tag=" + C.trackingId;
   }
-  // Collection buttons activate per title (author request Dec 6 2026): each live title gets its button now;
-  // titles not yet live stay "coming soon". A title uses its ssp-collection-20 URL only when SSP_COLLECTION.buyEnabled
-  // is true and the URL passes the tag check; otherwise it uses the title's author-verified Associates link.
+  // Collection buttons activate per title (author request Dec 6 2026). A title uses its ssp-collection-20 URL only when
+  // SSP_COLLECTION.buyEnabled is true and the URL passes the tag check; otherwise it uses the title's author-verified Associates link.
   var collectionTagOn = C.buyEnabled === true && C.trackingId === "ssp-collection-20";
   document.querySelectorAll("[data-collection-buy]").forEach(function (el) {
     var k = el.getAttribute("data-collection-buy"), c = T[k];
-    if (!live(c)) return;
+    if (!live(c)) { el.replaceWith(disabled("data-collection-buy", k)); return; }
     anyLive = true;
-    var a = document.createElement("a");
-    a.className = "btn primary";
-    a.href = (collectionTagOn && tagged(urls[k])) ? urls[k] : c.associatesUrl;
-    a.rel = "sponsored noopener";
-    a.target = "_blank";
-    a.textContent = "Buy on Amazon";
-    a.setAttribute("aria-label", "Buy " + c.name + " on Amazon (opens Amazon)");
+    var a = liveLink(c, (collectionTagOn && tagged(urls[k])) ? urls[k] : c.associatesUrl);
     a.setAttribute("data-ssp-placement", "collection");
     a.setAttribute("data-ssp-title", k);
+    a.setAttribute("data-collection-buy", k);
     el.replaceWith(a);
   });
-  if (anyLive) document.querySelectorAll(".disclosure").forEach(function (d) { d.hidden = false; });
+  // Disclosure shows whenever any Amazon link is live (it is pre-rendered visible while all three titles are live).
+  var pageHasBuy = document.querySelector("[data-buy],[data-collection-buy]");
+  if (pageHasBuy) document.querySelectorAll(".disclosure").forEach(function (d) { d.hidden = !anyLive; });
 })();
