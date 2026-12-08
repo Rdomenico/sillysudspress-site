@@ -247,3 +247,8 @@ a.cat .cat-cta{display:inline-block;margin-top:10px;font-weight:800;color:var(--
 .launch-video h2{margin:0 0 6px}
 .launch-video p{margin:0 0 16px}
 .launch-video .trailer{display:block;margin:0 auto;width:100%;max-width:340px;height:auto;border-radius:16px;box-shadow:var(--shadow);background:#000}
+/* Questions grown-ups ask (Dec 7 2026) */
+.faq{background:var(--white)}
+.faq-item{background:var(--cream);border-radius:var(--radius);margin:12px 0;padding:4px 20px 4px 34px;border-left:8px solid var(--accent,var(--purple))}
+.faq-item summary{cursor:pointer;font-weight:800;color:var(--purple);padding:12px 0;list-style-position:outside}
+.faq-item p{margin:0 0 14px}
