@@ -1,0 +1,75 @@
+/* TEMPORARY CHRISTMAS BANNER (Dec 2026). Modular: remove this file, its <link> + auto-hide <script> in <head>,
+   and the #holiday section + #holiday-ribbon in index.html. Hides itself automatically from Dec 27 2026.
+   All decorations are inline SVG/CSS (no image downloads). Book covers are the approved site files, unmodified. */
+.holiday{--pine:#0f3b2c;--pine2:#17553d;--gold:#f7c936;--xred:#b8282d;
+  position:relative;overflow:hidden;color:#fff;text-align:center;padding:64px 0 34px;
+  background:
+    radial-gradient(ellipse 60% 55% at 50% 38%,rgba(255,196,92,.30),transparent 70%),
+    radial-gradient(circle at 8% 85%,rgba(255,170,60,.16),transparent 35%),
+    radial-gradient(circle at 92% 85%,rgba(255,170,60,.16),transparent 35%),
+    linear-gradient(180deg,var(--pine2) 0%,var(--pine) 100%)}
+.holiday::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
+  background-image:radial-gradient(circle,rgba(255,255,255,.9) 1.4px,transparent 1.9px),radial-gradient(circle,rgba(255,255,255,.6) 1px,transparent 1.5px);
+  background-size:110px 110px,70px 70px;background-position:15px 30px,45px 5px}
+.holiday .wrap{position:relative;z-index:2}
+
+.h-garland{position:absolute;top:0;left:0;width:100%;height:58px;z-index:1;pointer-events:none}
+.h-garland .bulb{animation:h-twinkle 2.4s ease-in-out infinite}
+.h-garland .bulb:nth-of-type(3n){animation-delay:.8s}
+.h-garland .bulb:nth-of-type(3n+1){animation-delay:1.6s}
+@keyframes h-twinkle{0%,100%{opacity:1}50%{opacity:.45}}
+
+.h-deco{position:absolute;z-index:1;pointer-events:none}
+.h-orn-l{left:3%;top:40px;width:56px}
+.h-orn-l2{left:10%;top:40px;width:40px}
+.h-orn-r{right:3%;top:40px;width:56px}
+.h-orn-r2{right:10%;top:40px;width:40px}
+.h-cane-l{left:2%;bottom:70px;width:54px;transform:rotate(-12deg)}
+.h-cane-r{right:2%;bottom:70px;width:54px;transform:scaleX(-1) rotate(-12deg)}
+.h-gifts-l{left:0;bottom:0;width:150px}
+.h-gifts-r{right:0;bottom:0;width:150px;transform:scaleX(-1)}
+
+.holiday h2{font-weight:800;font-size:clamp(2rem,5.4vw,3.3rem);line-height:1.04;margin:0 0 10px;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.25)}
+.holiday h2 .gold{color:var(--gold)}
+.stitch-b main .holiday h2::after{margin-left:auto;margin-right:auto;border-top-color:var(--gold);opacity:.9}
+.holiday .sub{font-size:clamp(1.05rem,2.4vw,1.25rem);margin:0 auto 12px;max-width:620px;color:#fff}
+.holiday .pill{display:inline-block;background:var(--purple);color:#fff;font-weight:800;border-radius:999px;padding:6px 18px;
+  outline:2px dashed rgba(255,255,255,.6);outline-offset:-5px;font-size:1rem;margin:0 0 18px}
+.holiday .pill-row{margin:0}
+.holiday .h-cta{background:var(--xred);color:#fff;font-size:1.2rem;padding:14px 30px;min-height:56px;
+  outline:2px dashed rgba(255,255,255,.75);outline-offset:-6px;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.holiday .h-cta:hover{background:#9c1f24}
+.holiday .h-cta:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+.holiday-books{list-style:none;padding:0;margin:34px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:26px;max-width:880px;scroll-margin-top:30px}
+.holiday-books li{position:relative;background:var(--cream);color:var(--ink);border-radius:var(--radius);padding:30px 14px 16px;
+  display:flex;flex-direction:column;align-items:center;gap:10px;box-shadow:0 14px 30px rgba(0,0,0,.35);
+  outline:2px dashed var(--rib);outline-offset:-8px}
+.holiday-books li::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:14px;transform:translateX(-50%);background:var(--rib);opacity:.9;z-index:0}
+.holiday-books .bow{position:absolute;top:-26px;left:50%;transform:translateX(-50%);width:70px;z-index:2}
+.holiday-books a.cv{position:relative;z-index:1;display:block}
+.holiday-books img{display:block;width:100%;max-width:210px;height:auto;border-radius:10px;box-shadow:0 8px 18px rgba(58,31,93,.3);background:#fff}
+.holiday-books .name{position:relative;z-index:1;background:var(--cream);font-weight:800;font-size:1rem;line-height:1.2;padding:2px 6px;border-radius:8px}
+.holiday-books .btn{position:relative;z-index:1;margin-top:auto;width:100%;font-size:1rem;min-height:50px}
+.holiday .fine{margin:18px auto 0;font-size:.95rem;color:#fff;max-width:640px}
+.holiday .fine small{display:block;margin-top:4px;font-size:.85rem;color:#e6f2ea}
+
+.ribbon{display:block;height:10px;background:repeating-linear-gradient(135deg,#b8282d 0 12px,#fff 12px 22px)}
+
+@media (max-width:900px){.h-orn-l2,.h-orn-r2,.h-cane-l,.h-cane-r{display:none}.h-gifts-l,.h-gifts-r{width:110px}}
+@media (max-width:640px){
+  .holiday{padding:54px 0 22px}
+  .h-orn-l,.h-orn-r,.h-gifts-l,.h-gifts-r{display:none}
+  .holiday .pill{font-size:.9rem;margin-bottom:14px}
+  .holiday .h-cta{font-size:1.1rem;width:100%;max-width:340px}
+  .holiday-books{grid-template-columns:1fr;gap:22px;margin-top:30px}
+  .holiday-books li{display:grid;grid-template-columns:104px 1fr;grid-template-rows:1fr auto;column-gap:14px;row-gap:10px;
+    align-items:center;text-align:left;padding:14px;outline-offset:-6px}
+  .holiday-books li::before{left:66px;width:10px}
+  .holiday-books .bow{left:66px;width:48px;top:-18px}
+  .holiday-books a.cv{grid-row:1 / span 2}
+  .holiday-books img{max-width:104px}
+  .holiday-books .name{font-size:1rem;align-self:end;padding:0}
+  .holiday-books .btn{align-self:start;font-size:1rem;min-height:48px}
+}
+@media (prefers-reduced-motion:reduce){.h-garland .bulb{animation:none}}
