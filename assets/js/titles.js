@@ -7,6 +7,8 @@
  *   1. status is "available"
  *   2. buyEnabled is true (explicit author authorization)
  *   3. associatesUrl is a full https:// Amazon Associates tracking link (amazon.com, amzn.to or link.amazon)
+ * Kindle eBook buttons ([data-buy-ebook], added Dec 18 2026) also need ebookEnabled true and a valid ebookUrl;
+ * if any check fails the eBook button is removed (no "coming soon" state).
  * When any title is enabled, the site-wide affiliate disclosure turns on automatically.
  * With JavaScript off, visitors see whatever the page HTML says (live links while all three titles are live).
  *
@@ -23,7 +25,9 @@ window.SSP_TITLES = {
     associatesUrl: "https://www.amazon.com/dp/B0HTZS7NWX?tag=ssp-wobble-20",  // Dec 7 2026: switched from short link https://link.amazon/B0bLfS5hs (author-approved) so the tag is in the URL on mobile and desktop. Earlier note: Author verified Dec 6 2026: opens the correct paperback with Associates attribution
     // alternate per-title link (ssp-wobble-20 created Dec 3): https://www.amazon.com/dp/B0HTZS7NWX?tag=ssp-wobble-20
     // ASIN B0HTZS7NWX · ISBN 9798982977304 · list $14.99 (prices are never shown on this site)
-    buyEnabled: true            // author authorized Dec 6 2026
+    buyEnabled: true,           // author authorized Dec 6 2026
+    ebookUrl: "https://www.amazon.com/dp/B0HWFRWQ44?tag=ssp-wobble-20",  // Kindle eBook ASIN B0HWFRWQ44, live on KDP Bookshelf Dec 18 2026 ($4.99, KDP Select)
+    ebookEnabled: true          // author authorized Dec 18 2026
   },
   nunzio: {
     name: "Nunzio's Purple Sweater",
@@ -32,7 +36,9 @@ window.SSP_TITLES = {
     associatesUrl: "https://www.amazon.com/dp/B0HV11D3JB?tag=ssp-nunzio-20",  // Dec 7 2026: switched from short link https://link.amazon/B05sWRxLW (author-approved): mobile landing showed no tag. Earlier note: Author verified Dec 6 2026: opens the correct paperback with Associates attribution
     // alternate per-title link (ssp-nunzio-20 created Dec 3): https://www.amazon.com/dp/B0HV11D3JB?tag=ssp-nunzio-20
     // ASIN B0HV11D3JB · ISBN 9798982977311 · list $14.99 (prices are never shown on this site)
-    buyEnabled: true            // author re-authorized Dec 7 2026
+    buyEnabled: true,           // author re-authorized Dec 7 2026
+    ebookUrl: "https://www.amazon.com/dp/B0HTSBKLY6?tag=ssp-nunzio-20",  // Kindle eBook ASIN B0HTSBKLY6, live on KDP Bookshelf Dec 18 2026 ($4.99, KDP Select)
+    ebookEnabled: true          // author authorized Dec 18 2026
   },
   activities: {
     name: "The Wibble-Wobble Coloring & Activity Book",
@@ -103,6 +109,18 @@ window.SSP_COLLECTION = {
     a.setAttribute("data-buy", k);
     el.replaceWith(a);
   });
+  document.querySelectorAll("[data-buy-ebook]").forEach(function (el) {
+    var k = el.getAttribute("data-buy-ebook"), c = T[k];
+    if (!live(c) || c.ebookEnabled !== true ||
+        !/^https:\/\/((www\.)?(amazon\.com|amzn\.to)|link\.amazon)\//.test(c.ebookUrl || "")) { el.remove(); return; }
+    anyLive = true;
+    var a = liveLink(c, c.ebookUrl);
+    a.className = "btn ghost";
+    a.textContent = "Kindle eBook";
+    a.setAttribute("aria-label", "Buy the " + c.name + " Kindle eBook on Amazon (opens Amazon)");
+    a.setAttribute("data-buy-ebook", k);
+    el.replaceWith(a);
+  });
   document.querySelectorAll("[data-status]").forEach(function (el) {
     var k = el.getAttribute("data-status");
     if (!Object.prototype.hasOwnProperty.call(T, k)) return; // not a book badge (e.g. Play Corner status)
@@ -129,6 +147,6 @@ window.SSP_COLLECTION = {
     el.replaceWith(a);
   });
   // Disclosure shows whenever any Amazon link is live (it is pre-rendered visible while all three titles are live).
-  var pageHasBuy = document.querySelector("[data-buy],[data-collection-buy]");
+  var pageHasBuy = document.querySelector("[data-buy],[data-buy-ebook],[data-collection-buy]");
   if (pageHasBuy) document.querySelectorAll(".disclosure").forEach(function (d) { d.hidden = !anyLive; });
 })();
