@@ -27,3 +27,4 @@
 #piano{scroll-margin-top:84px}
 @media(max-width:999px){#piano{scroll-margin-top:120px}}
 @media(max-width:640px){#piano{scroll-margin-top:222px}}
+.sound-help{text-align:center;margin:6px 0 0;font-size:.95rem}

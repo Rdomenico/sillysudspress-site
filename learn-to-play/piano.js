@@ -4,6 +4,10 @@
   const status = document.querySelector("#note-status");
   const names = ["C","C♯","D","D♯","E","F","F♯","G","G♯","A","A♯","B"];
   let context;
+  // iPhone and iPad mute Web Audio when silent mode is on. "playback" treats the piano like music or video instead.
+  try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (_) {}
+  // Phones can suspend or interrupt audio (locking, calls, other apps). Never wait forever for it to come back.
+  const wake = ctx => Promise.race([ctx.resume(), new Promise(done => setTimeout(done, 600))]);
   async function play(button) {
     const midi=Number(button.dataset.midi), name=names[midi%12]+(Math.floor(midi/12)-1);
     status.textContent = name === "C4" ? "Middle C" : name;
@@ -13,8 +17,15 @@
     try {
       const AudioCtx=window.AudioContext || window.webkitAudioContext;
       if (!AudioCtx) throw new Error("Unsupported");
-      context ||= new AudioCtx();
-      if (context.state === "suspended") await context.resume();
+      if (!context || context.state === "closed") context = new AudioCtx();
+      if (context.state !== "running") await wake(context);
+      if (context.state !== "running") {
+        // Stuck: start fresh on the next tap.
+        context.close().catch(() => {});
+        context = undefined;
+        status.textContent = name + ". Tap again to turn on the sound.";
+        return;
+      }
       const t=context.currentTime, frequency=440*2**((midi-69)/12);
       // Small percussive additive tone: isolated educational piano-key pitches.
       const env=context.createGain();
