@@ -28,3 +28,16 @@
 @media(max-width:999px){#piano{scroll-margin-top:120px}}
 @media(max-width:640px){#piano{scroll-margin-top:222px}}
 .sound-help{text-align:center;margin:6px 0 0;font-size:.95rem}
+/* First phrase lesson */
+.first-phrase{max-width:720px;margin:0 auto 36px;padding:clamp(16px,3vw,28px);background:#fff;border:1px solid #d5e3df;border-radius:18px}
+.first-phrase h3{font-size:1.6rem;margin:0 0 8px}
+.phrases{display:grid;gap:18px;margin:18px 0 22px}
+.phrase h4{margin:0 0 8px;font-size:1.15rem;font-weight:800;color:var(--purple)}
+.phrase ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.phrase li{flex:0 1 72px;min-width:50px;padding:8px 4px;text-align:center;background:#f2f8f7;border:2px solid #c2dcd8;border-radius:12px;line-height:1.25}
+.phrase li.hold{flex:1 1 130px;background:#fff3cf;border-color:#e6bd4a}
+.phrase b{display:block;font-size:1.5rem;font-weight:800;color:var(--piano-ink)}
+.phrase span{display:block;font-weight:700}
+.phrase em{display:block;font-style:normal;font-size:.85rem}
+.phrase .count{margin:6px 0 0;font-size:.95rem}
+@media(max-width:640px){.phrase ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.phrase li{min-width:0}.phrase li.hold{grid-column:1/-1}}
