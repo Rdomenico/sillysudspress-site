@@ -16,7 +16,7 @@
 <meta name="theme-color" content="#6a2c91">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/css/site.css?v=13">
-<link rel="stylesheet" href="/learn-to-play/learn.css?v=4">
+<link rel="stylesheet" href="/learn-to-play/learn.css?v=5">
 </head>
 <body class="stitch-b" style="--accent:var(--teal)">
 <a class="skip" href="#main">Skip to content</a>
@@ -125,14 +125,14 @@
           <li><b>G</b> <span>ble</span></li>
           <li><b>G</b> <span>wib-</span></li>
           <li><b>G</b> <span>ble</span></li>
-          <li class="hold"><b>WOO!</b> <span>Shout it!</span> <em>2 beats, no piano key</em></li>
+          <li class="hold"><b>High C</b> <span>WOO!</span> <em>2 beats</em></li>
         </ol>
         <p class="count">Count: 1 and 2 and 3, 4</p>
       </div>
     </div>
     <ul class="checks">
       <li>Play each short note evenly. Each one lasts half a beat.</li>
-      <li>Lift your hand and shout WOO! for two beats. There is no key to press.</li>
+      <li>For WOO!, jump up to high C, the last key on the right. Play it and shout! On a real piano, hold it for two beats.</li>
       <li>Go slowly, about 72 beats a minute. Learn one group, then the next. Then play the opening and the words together without stopping.</li>
       <li>Play it again and again until it feels easy.</li>
     </ul>
@@ -141,6 +141,36 @@
   </div>
   <h3>Try a simple warm-up</h3>
   <p>Play C, D, E, F, G, then come back down G, F, E, D, C. Go slowly and keep your fingers relaxed.</p>
+  <div class="play-together" id="play-together">
+    <h3>Play It All Together</h3>
+    <p>Ready? Play the opening, then keep going and sing. All the notes are right under the piano.</p>
+    <div class="piano-panel">
+      <div class="keybed" role="group" aria-label="Second piano keyboard">
+        <button type="button" class="white-key" data-midi="60" data-key="a" aria-label="Middle C, keyboard A"><span>C</span></button>
+        <button type="button" class="white-key" data-midi="62" data-key="s" aria-label="D, keyboard S"><span>D</span></button>
+        <button type="button" class="white-key" data-midi="64" data-key="d" aria-label="E, keyboard D"><span>E</span></button>
+        <button type="button" class="white-key" data-midi="65" data-key="f" aria-label="F, keyboard F"><span>F</span></button>
+        <button type="button" class="white-key" data-midi="67" data-key="g" aria-label="G, keyboard G"><span>G</span></button>
+        <button type="button" class="white-key" data-midi="69" data-key="h" aria-label="A, keyboard H"><span>A</span></button>
+        <button type="button" class="white-key" data-midi="71" data-key="j" aria-label="B, keyboard J"><span>B</span></button>
+        <button type="button" class="white-key" data-midi="72" data-key="k" aria-label="High C, keyboard K"><span>C</span></button>
+        <button type="button" class="black-key" style="--pos:1" data-midi="61" aria-label="C sharp"></button>
+        <button type="button" class="black-key" style="--pos:2" data-midi="63" aria-label="D sharp"></button>
+        <button type="button" class="black-key" style="--pos:4" data-midi="66" aria-label="F sharp"></button>
+        <button type="button" class="black-key" style="--pos:5" data-midi="68" aria-label="G sharp"></button>
+        <button type="button" class="black-key" style="--pos:6" data-midi="70" aria-label="A sharp"></button>
+      </div>
+      <p role="status" class="note-status">Start on G.</p>
+      <div class="play-lines">
+      <div class="play-line"><h4 id="all-1">The opening</h4><ol role="list" aria-labelledby="all-1"><li><b>G</b></li><li><b>F</b></li><li><b>E</b></li><li><b>D</b></li></ol></div>
+      <div class="play-line"><h4 id="all-2">Wibble wobble</h4><ol role="list" aria-labelledby="all-2"><li><b>C</b> <span>Wib-</span></li><li><b>C</b> <span>ble</span></li><li><b>C</b> <span>wob-</span></li><li><b>C</b> <span>ble</span></li></ol></div>
+      <div class="play-line"><h4 id="all-3">wibble wobble</h4><ol role="list" aria-labelledby="all-3"><li><b>E</b> <span>wib-</span></li><li><b>E</b> <span>ble</span></li><li><b>E</b> <span>wob-</span></li><li><b>E</b> <span>ble</span></li></ol></div>
+      <div class="play-line"><h4 id="all-4">wibble wibble</h4><ol role="list" aria-labelledby="all-4"><li><b>G</b> <span>wib-</span></li><li><b>G</b> <span>ble</span></li><li><b>G</b> <span>wib-</span></li><li><b>G</b> <span>ble</span></li></ol></div>
+      <div class="play-line shout"><h4 id="all-5">Shout it! 2 beats</h4><ol role="list" aria-labelledby="all-5"><li><b>High C</b> <span>WOO!</span></li></ol></div>
+      </div>
+      <p class="sound-help">Play one key on each beat for the opening. Then play two keys on each beat when you sing. For WOO!, jump up to the last key on the right.</p>
+    </div>
+  </div>
 </section>
 <section class="piano-study"><div class="wrap piano-section">
   <h2>Practice the song</h2>
@@ -167,8 +197,8 @@
     <p class="disclosure" hidden>As an Amazon Associate I earn from qualifying purchases.</p>
   </div>
 </footer>
-<script src="/learn-to-play/piano.js?v=2" defer></script>
-<script src="/learn-to-play/opening.js?v=1" defer></script>
+<script src="/learn-to-play/piano.js?v=3" defer></script>
+<script src="/learn-to-play/opening.js?v=2" defer></script>
 <script src="/assets/js/titles.js?v=11" defer></script>
 </body>
 </html>

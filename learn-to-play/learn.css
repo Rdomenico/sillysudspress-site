@@ -50,3 +50,19 @@
 .play-opening{margin:18px 0 24px;padding-bottom:18px;border-bottom:1px solid #d5e3df}
 .play-opening .checks{margin-top:12px}
 .sing-heading{margin:0 0 8px;font-size:1.15rem;font-weight:800;color:var(--purple)}
+
+/* Play It All Together: second keyboard with the notes directly below it */
+.play-together{max-width:720px;margin:36px auto 0}
+.play-together h3{font-size:1.6rem;margin:0 0 8px}
+.play-together .piano-panel{margin:16px 0 0}
+.play-together .white-key{height:clamp(130px,22vw,170px)}
+.play-together .note-status{margin:10px 0}
+.play-lines{display:grid;gap:8px}
+.play-line{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);align-items:center;gap:10px}
+.play-line h4{margin:0;font-size:1rem;line-height:1.2;color:var(--purple)}
+.play-line ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.play-line li{padding:5px 2px;text-align:center;line-height:1.15;background:#fff;border:2px solid #c2dcd8;border-radius:10px}
+.play-line b{display:block;font-size:1.25rem;font-weight:800;color:var(--piano-ink)}
+.play-line span{display:block;font-size:.95rem;font-weight:700}
+.play-line.shout li{grid-column:1/-1;background:#fff3cf;border-color:#e6bd4a}
+.play-together .sound-help{margin-top:12px}
