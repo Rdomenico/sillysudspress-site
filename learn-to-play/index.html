@@ -69,6 +69,13 @@
   </div>
   <div class="first-phrase" id="first-phrase">
     <h3>Play the Wibble-Wobble!</h3>
+    <div class="opening">
+      <p>First, hear the music that starts the song.</p>
+      <button type="button" class="btn primary" id="opening-play" hidden>Listen to the Opening</button>
+      <audio id="opening-audio" src="/learn-to-play/wobble-opening.wav" preload="none"></audio>
+      <p id="opening-status" role="status"></p>
+      <noscript><audio controls preload="none" src="/learn-to-play/wobble-opening.wav" aria-label="The opening of The Wibble-Wobble Song"></audio></noscript>
+    </div>
     <p>Tap the piano keys above, or use your right hand on a real piano. Start at middle C, the first key on the left. Sing along as you play!</p>
     <div class="phrases">
       <div class="phrase">
@@ -105,7 +112,7 @@
     </div>
     <ul class="checks">
       <li>Play each short note evenly. Each one lasts half a beat.</li>
-      <li>Hold the last A for two beats: WOO!</li>
+      <li>On a real piano, hold the last A for two beats: WOO! On the virtual piano, the note fades sooner.</li>
       <li>Go slowly, about 72 beats a minute. Learn one group, then the next, then put them together.</li>
       <li>Play it again and again until it feels easy.</li>
     </ul>
@@ -141,6 +148,7 @@
   </div>
 </footer>
 <script src="/learn-to-play/piano.js?v=2" defer></script>
+<script src="/learn-to-play/opening.js?v=1" defer></script>
 <script src="/assets/js/titles.js?v=11" defer></script>
 </body>
 </html>

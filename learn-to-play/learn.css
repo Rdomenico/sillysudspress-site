@@ -41,3 +41,8 @@
 .phrase em{display:block;font-style:normal;font-size:.85rem}
 .phrase .count{margin:6px 0 0;font-size:.95rem}
 @media(max-width:640px){.phrase ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.phrase li{min-width:0}.phrase li.hold{grid-column:1/-1}}
+.opening{margin:14px 0 20px;padding:16px;text-align:center;background:var(--purple-soft);border-radius:14px}
+.opening p{margin:0 0 10px;font-weight:700}
+.opening p:empty{display:none}
+.opening #opening-status{margin:10px 0 0}
+.opening button{border:0;font-family:inherit;cursor:pointer;min-width:min(100%,250px)}
