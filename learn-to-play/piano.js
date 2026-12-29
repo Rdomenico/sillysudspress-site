@@ -1,14 +1,17 @@
 (() => {
   "use strict";
-  const keys = [...document.querySelectorAll(".keybed button[data-midi]")];
-  const status = document.querySelector("#note-status");
+  // The page has more than one keyboard. Each shows its notes in its own panel, and all share one sound.
+  const pianos = [...document.querySelectorAll(".piano-panel")].map(panel => ({
+    panel, bed: panel.querySelector(".keybed"), status: panel.querySelector(".note-status"),
+    keys: [...panel.querySelectorAll(".keybed button[data-midi]")]
+  }));
   const names = ["C","C♯","D","D♯","E","F","F♯","G","G♯","A","A♯","B"];
   let context;
   // iPhone and iPad mute Web Audio when silent mode is on. "playback" treats the piano like music or video instead.
   try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (_) {}
   // Phones can suspend or interrupt audio (locking, calls, other apps). Never wait forever for it to come back.
   const wake = ctx => Promise.race([ctx.resume(), new Promise(done => setTimeout(done, 600))]);
-  async function play(button) {
+  async function play(button, status) {
     const midi=Number(button.dataset.midi), name=names[midi%12]+(Math.floor(midi/12)-1);
     status.textContent = name === "C4" ? "Middle C" : name;
     button.classList.add("active");
@@ -44,11 +47,17 @@
       status.textContent=name+". Sound is unavailable on this device.";
     }
   }
-  keys.forEach(button=>button.addEventListener("click",()=>play(button)));
+  pianos.forEach(({keys,status})=>keys.forEach(button=>button.addEventListener("click",()=>play(button,status))));
+  // Letter keys play the keyboard in use, or else the one nearest the middle of the screen.
+  const current = () => {
+    const distance = ({bed}) => { const box=bed.getBoundingClientRect(); return Math.abs((box.top+box.bottom)/2-innerHeight/2); };
+    return pianos.find(({panel})=>panel.contains(document.activeElement)&&panel.getBoundingClientRect().bottom>0&&panel.getBoundingClientRect().top<innerHeight)
+      || pianos.reduce((near,piano)=>distance(piano)<distance(near)?piano:near);
+  };
   document.addEventListener("keydown",event=>{
     if (event.repeat || event.ctrlKey || event.metaKey || event.altKey || /INPUT|TEXTAREA|SELECT/.test(event.target.tagName) || event.target.isContentEditable) return;
-    const button=keys.find(key=>key.dataset.key===event.key.toLowerCase());
+    const {keys,status}=current(), button=keys.find(key=>key.dataset.key===event.key.toLowerCase());
     if (!button) return;
-    event.preventDefault();play(button);
+    event.preventDefault();play(button,status);
   });
 })();

@@ -24,6 +24,6 @@
   audio.addEventListener("ended", () => label(false));
   audio.addEventListener("pause", () => label(false));
   // Playing any piano key updates the note display, so stop the opening then: one sound at a time.
-  const note = document.querySelector("#note-status");
-  if (note) new MutationObserver(() => { if (!audio.paused) stop(); }).observe(note, { childList: true, characterData: true, subtree: true });
+  document.querySelectorAll(".note-status").forEach(note =>
+    new MutationObserver(() => { if (!audio.paused) stop(); }).observe(note, { childList: true, characterData: true, subtree: true }));
 })();
