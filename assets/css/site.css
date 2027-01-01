@@ -131,6 +131,10 @@ figure.sample img{border-radius:8px;border:1px solid #eee}
 .video-thumb .play::after{content:"";position:absolute;left:36px;top:26px;border-style:solid;border-width:20px 0 20px 32px;border-color:transparent transparent transparent #fff}
 .video-thumb:hover .play,.video-thumb:focus-visible .play{transform:scale(1.08)}
 .video-thumb .vt-label{position:absolute;left:16px;bottom:14px;background:#fff;color:var(--purple);font-weight:800;border-radius:999px;padding:6px 14px}
+/* School concert feature (Jan 2027) */
+.concert{background:var(--white)}
+.concert-thumb .play{left:50%}
+.concert-btns{margin-top:18px}
 /* Related books */
 .related{background:var(--cream)}
 .minis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:820px;margin:18px auto 0}
